@@ -421,16 +421,3 @@ footer{border-top:2px solid #211d36;color:#302b47;padding-top:14px}
 .about-section .about-copy{line-height:1.85;font-size:16px;margin:0;overflow-wrap:anywhere}
 @media(max-width:560px){.about-section h1,.about-section h2{font-size:23px}.about-section+.about-section{margin-top:26px}}
 
-/* Century31: transparent original ink stencil, tinted to the site's link color.
-   The JPEG remains unchanged; all pages inherit the same responsive treatment. */
-.masthead a{position:relative;background:transparent;border-radius:0;overflow:hidden;aspect-ratio:1.8}
-.masthead .brand-logo{height:100%;object-fit:cover;filter:grayscale(1) invert(1);mix-blend-mode:multiply;transform:scale(1.025)}
-@supports (mask-mode:luminance){
- .masthead .brand-logo{opacity:0;filter:none;mix-blend-mode:normal;transform:none}
- .masthead a::after{
-  content:"";position:absolute;inset:0;background:var(--link);
-  mask-image:url("assets/century31-logo.jpg");mask-mode:luminance;
-  mask-repeat:no-repeat;mask-size:110% auto;mask-position:50% 49%;
-  pointer-events:none
- }
-}
