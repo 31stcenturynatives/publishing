@@ -420,4 +420,3 @@ footer{border-top:2px solid #211d36;color:#302b47;padding-top:14px}
 .about-section .about-subtitle{margin:0 0 12px;font-size:17px;font-style:italic;color:var(--mud)}
 .about-section .about-copy{line-height:1.85;font-size:16px;margin:0;overflow-wrap:anywhere}
 @media(max-width:560px){.about-section h1,.about-section h2{font-size:23px}.about-section+.about-section{margin-top:26px}}
-
