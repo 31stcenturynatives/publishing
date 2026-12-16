@@ -187,3 +187,76 @@ collections:
             min: 1
             fields:
               - {label: 图片, name: image, widget: image}
+  - name: about
+    label: 关于我们
+    files:
+      - name: about
+        label: 介绍与联络方式
+        file: content/about.json
+        format: json
+        fields:
+          - label: 介绍段落
+            name: sections
+            widget: list
+            fields:
+              - {label: 中文标题, name: title_zh, widget: string}
+              - {label: English title, name: title_en, widget: string}
+              - {label: 中文正文, name: body_zh, widget: text}
+              - {label: English body, name: body_en, widget: text}
+          - {label: 邮箱, name: email, widget: string, required: false}
+          - {label: Instagram URL, name: instagram, widget: string, required: false}
+          - {label: Are.na URL, name: arena, widget: string, required: false}
+          - {label: 微信公众号, name: wechat, widget: string, required: false}
+  - name: spaces
+    label: 实体册子流通空间
+    files:
+      - name: spaces
+        label: 流通空间列表
+        file: content/spaces.json
+        format: json
+        fields:
+          - label: 空间
+            name: spaces
+            widget: list
+            fields:
+              - {label: 空间名称, name: name, widget: string}
+              - {label: 中文城市, name: city_zh, widget: string}
+              - {label: English city, name: city_en, widget: string}
+              - label: 地址／流通方式／联系方式
+                name: lines
+                widget: list
+                fields:
+                  - {label: 中文, name: zh, widget: text, required: false}
+                  - {label: English, name: en, widget: text, required: false}
+                  - {label: 双语共用文字, name: shared, widget: string, required: false}
+                  - {label: 链接, name: url, widget: string, required: false}
+                  - {label: 中文链接名称, name: link_zh, widget: string, required: false}
+                  - {label: English link label, name: link_en, widget: string, required: false}
+  - name: announcements
+    label: 公告与活动
+    files:
+      - name: announcements
+        label: 公告列表
+        file: content/announcements.json
+        format: json
+        fields:
+          - label: 公告
+            name: announcements
+            widget: list
+            fields:
+              - {label: 唯一网址编号（英文小写、数字、连字符）, name: id, widget: string, pattern: ['^[a-z0-9-]+$', 'Use lowercase letters, digits and hyphens']}
+              - {label: 排序日期 YYYY-MM-DD, name: date, widget: string, pattern: ['^\d{4}-\d{2}-\d{2}$', 'YYYY-MM-DD']}
+              - {label: 显示日期, name: date_label, widget: string, required: false}
+              - {label: 中文标题, name: title_zh, widget: string}
+              - {label: English title, name: title_en, widget: string}
+              - {label: 首页中文短标题, name: home_zh, widget: string, required: false}
+              - {label: Home English title, name: home_en, widget: string, required: false}
+              - label: 正文段落
+                name: lines
+                widget: list
+                fields:
+                  - {label: 双语共用小标题, name: heading, widget: string, required: false}
+                  - {label: 中文, name: zh, widget: text, required: false}
+                  - {label: English, name: en, widget: text, required: false}
+                  - {label: 链接, name: url, widget: string, required: false}
+                  - {label: 备注样式, name: note, widget: boolean, default: false, required: false}
