@@ -1,0 +1,18 @@
+{
+  "title_zh": "废除数字",
+  "title_en": "abolish numbers",
+  "short_zh": "废除数字",
+  "short_en": "abolish numbers",
+  "date": "",
+  "emoji": "🪱",
+  "format_zh": "Zine",
+  "format_en": "Zine",
+  "description_zh": "數字應當被廢除，因為它們是人類痛苦與焦慮的根源。數字本質上具有毀滅性，因為它們透過「大於／小於」的概念創造了等級制度。數字的精確性扼殺了主觀的、動物性的感受，用機械的測量取代了有機的節奏（例如飢餓或休息），這引發了焦慮。數字充當了「距離的技術」，在缺乏個人判斷和信任時，被用於官僚體系中以強制執行「機械的客觀性」。一個沒有數字的未來，仿照皮拉罕人（Pirahã）等原住民社會，將迫使人們只專注於「當下時刻」和即時的體驗。時間將變得有機，由身體的需求（例如飢餓、零碎的休息）所支配，而非固定的時鐘或精確的排程。未來的社會將優先考慮信任和完成度，而不是計算精確的材料或遵守嚴格的時間限制。消除量化的概念將移除等級制度的基礎，從而培養真正的平等。",
+  "description_en": "Numbers should be abolished, because they are the source of human suffering and anxiety. Numbers are inherently destructive: they create hierarchy through the concepts of “greater than” and “less than.” Their precision stifles subjective, animal sensations, replacing organic rhythms (such as hunger or rest) with mechanical measurement and thereby provoking anxiety. Numbers function as a “technology of distance,” deployed in bureaucracies to enforce “mechanical objectivity” in the absence of personal judgement and trust. A future without numbers, modelled on Indigenous societies such as the Pirahã, would compel people to attend only to the present moment and immediate experience. Time would become organic, governed by the needs of the body (hunger, fragmented periods of rest), rather than fixed clocks or precise schedules. Future societies would prioritize trust and completion instead of calculating exact amounts of materials or adhering to strict time limits. Eliminating the very concept of quantification would remove the foundation of hierarchy and cultivate genuine equality.",
+  "cover": "assets/article-abolish-numbers.jpg",
+  "pages": [
+    {
+      "image": "assets/article-abolish-numbers.jpg"
+    }
+  ]
+}
