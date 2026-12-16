@@ -296,3 +296,35 @@ collections:
                     required: false
                     fields:
                       - {label: 单元格, name: cells, widget: list, field: {label: 内容, name: cell, widget: string}}
+  - name: new_publications
+    label: 新增出版物
+    files:
+      - name: new_publications
+        label: 新出版物列表
+        file: content/new-publications.json
+        format: json
+        fields:
+          - label: 出版物
+            name: publications
+            widget: list
+            required: false
+            summary: '{{fields.title_zh}}'
+            fields:
+              - {label: 中文标题, name: title_zh, widget: string}
+              - {label: English title, name: title_en, widget: string}
+              - {label: 中文短标题, name: short_zh, widget: string, required: false}
+              - {label: English short title, name: short_en, widget: string, required: false}
+              - {label: 出版时间, name: date, widget: string, required: false}
+              - {label: Emoji, name: emoji, widget: string, default: '📚'}
+              - {label: 分类, name: category, widget: select, options: [{label: 集体实践, value: archive}, {label: 世界建构, value: world}], default: world}
+              - {label: 中文形式, name: format_zh, widget: string, default: Zine}
+              - {label: English format, name: format_en, widget: string, default: Zine}
+              - {label: 中文介绍, name: description_zh, widget: text, required: false}
+              - {label: English description, name: description_en, widget: text, required: false}
+              - {label: 封面, name: cover, widget: image}
+              - label: 内页
+                name: pages
+                widget: list
+                required: false
+                fields:
+                  - {label: 图片, name: image, widget: image}
