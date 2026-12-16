@@ -1,0 +1,37 @@
+{
+  "title_zh": "烂天使学院",
+  "title_en": "Rotten Angel Academy",
+  "short_zh": "烂天使学院",
+  "short_en": "Rotten Angel Academy",
+  "date": "2026.04",
+  "emoji": "🪽",
+  "format_zh": "中英双语 · 活动档案",
+  "format_en": "Bilingual · Event archive",
+  "description_zh": "最近有朋友日日夜夜不停念叨着天使，想一起发起天使聚会：简单来讲，就是大家去街上，但不是去消费，也不是去搞个牛X的小提琴表演，而是去街上去扮演天使\n\n——就像小朋友可能会做的一样\n——哪怕是笨拙的天使，哪怕是坏天使\n\n只是一个天使的菜鸟驿站，里面还是些翅膀毛没长齐的小菜鸟，需要你一起来扑扑翅膀。事情就是这么荒唐，这么简单。",
+  "description_en": "Recently, some friends have been murmuring about angels day and night, wanting to initiate an angel gathering together. Simply put, we go out onto the streets—not to consume, not to give some badass violin performance, but to go out and pretend to be angels.\n\nJust like little children might do.\nEven clumsy angels, even bad angels.\n\nIt is only a novice station for angels. Inside are some little fledglings whose wing feathers have yet to grow in properly. We need you to come flap your wings with us. It is really that absurd, that simple.",
+  "cover": "assets/article-angel.jpg",
+  "pages": [
+    {
+      "image": "assets/article-angel.jpg"
+    },
+    {
+      "image": "assets/angel-1.jpg"
+    },
+    {
+      "image": "assets/angel-2.jpg"
+    },
+    {
+      "image": "assets/angel-3.jpg"
+    },
+    {
+      "image": "assets/angel-6.jpg"
+    },
+    {
+      "image": "assets/angel-7.jpg"
+    },
+    {
+      "image": "assets/angel-8.jpg"
+    }
+  ],
+  "category": "archive"
+}
