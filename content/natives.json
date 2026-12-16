@@ -7,8 +7,8 @@
   "emoji": "🪨",
   "format_zh": "Zine",
   "format_en": "Zine",
-  "description_zh": "实体册子可在菲律宾奎松市 Library Una 翻阅。",
-  "description_en": "Physical publications can be found for reading at Library Una, Quezon City, Philippines.</span> <a href=\"../contact/index.html#spaces\" class=\"\"><span class=\"zh\">查看空间信息</span><span class=\"en\">Space information</span></a></p><dl><div><dt><span class=\"zh\">形式</span><span class=\"en\">Format</span></dt><dd><span class=\"zh\">Zine</span><span class=\"en\">Zine</span></dd></div><div><dt><span class=\"zh\">复制授权</span><span class=\"en\">Permissions</span></dt><dd><span class=\"zh\">待各册确认</span><span class=\"en\">To be confirmed per title</span></dd></div></dl><button class=\"save-button\" data-save=\"natives\" aria-pressed=\"false\">☆ 收藏</button><div class=\"local-links\"><a href=\"../handbook/index.html\" class=\"\"><span class=\"zh\">开放出版手册</span><span class=\"en\">Open Publishing Handbook</span></a><a href=\"../contact/index.html\" class=\"\"><span class=\"zh\">联络我们 / 了解流通地点</span><span class=\"en\">Contact / Where to find copies</span></a></div><p class=\"preview-note\"><span class=\"zh\">此页面为出版物档案与内页预览，不提供未经确认的印刷文件或在线购买。</span><span class=\"en\">This is a publication archive and preview, not an unconfirmed print-file download or an online shop.",
+  "description_zh": "",
+  "description_en": "",
   "cover": "assets/article-natives.jpg",
   "pages": [
     {
