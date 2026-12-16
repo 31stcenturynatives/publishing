@@ -1,2 +1,17 @@
-# CMS pilot
-Only the cms-test branch is modified. Pilot: Little Goblin Technical School. Existing static markup is retained as a fallback. To test locally, clone the repository, check out cms-test, run `npx decap-server` from the root in one terminal and `python3 -m http.server 8000` in another. Open http://localhost:8000/admin/ and save edits, then refresh the home, catalog and zine/elf.html pages. Local edits are not pushed automatically. For hosted editing, configure a trusted OAuth endpoint first. Never commit OAuth secrets. Existing titles other than elf and creation of new titles are not yet supported.
+# 共同出版编辑室 / CMS 使用指南
+
+## 日常编辑
+- 入口：https://natives-cms-test.pages.dev/admin/
+- 使用自己的 GitHub 账号登录；维护者需先授予 publishing 仓库写入权限。
+- 出版物 → 全部出版物：展开既有条目编辑，或添加一个条目。填写中英文标题、简介、分类、封面及可选内页。自动编号只读，无须填写。
+- 公告与活动：添加公告，填写日期、双语标题和正文。保存后首页显示最新公告。
+- 关于我们、流通空间、开放出版手册：打开相应栏目编辑；手册章节和内容块可分别调整。
+- 保存后等待 Cloudflare 部署成功，再刷新网站核对。若部署失败，检查 Cloudflare 部署记录。
+- 不要上传私人财务、未授权出版文件、密钥或个人隐私。仓库公开，Git 历史亦可能保留删除前的内容。
+- 多人编辑同一个列表时请避免同时保存；每个栏目是一个共享 JSON 文件，存在并发冲突风险。遇到冲突，先复制自己的改动，再刷新并合并。
+- 删除条目会使该内容从目录移除。恢复可通过 GitHub 历史进行。
+
+## 维护与上线
+当前 /admin/ 仍写入 cms-test；旧 /sveltia-test/ 入口转向 /admin/。
+正式上线前验证双语页面、添加/修改/删除、图片、链接、编号、权限；确认 main 最新内容与测试分支差异。上线时将 admin/config.yml 的 branch 改为 main，并将现有 Cloudflare Pages 项目生产分支切换至 main。保留现有 OAuth 域名和回调地址；若更换后台域名，必须同步检查 OAuth 回调和允许的来源。不要将客户端密钥写入仓库。
+生产工具和全球书展资源不在当前网站范围内。
