@@ -1,0 +1,19 @@
+{
+  "title_zh": "梦才是我们的家：家屋社会和同居同睡同通灵",
+  "title_en": "Dreaming is House Society: Sharing Sleep & Spirits as Family",
+  "short_zh": "梦才是我们的家",
+  "short_en": "Dreaming is House Society",
+  "date": "",
+  "emoji": "🐌",
+  "format_zh": "Zine",
+  "format_en": "Zine",
+  "description_zh": "家屋社会（house society）最早是人类学家列维-斯特劳斯（Claude Lévi-Strauss）提出来的，用来描述那些“家”不是单纯靠血缘、婚姻、法律来维系，而是靠共居、共食、共梦、共财产、共祖先、共仪式、共空间、共记忆、共鬼魂、共猫狗、共疯癫……如何不只梦到我们自己？其实也是去问，如何不只相信我们自己？如何去梦一棵树？一群动物？一个岛的村子？一片森林的菌丝网络？一条堆满建筑垃圾的干涸河流的亡灵？一切看不见的存在？如何去相信万物？如何从相信眼前的每一件事物开始相信万物有灵？",
+  "description_en": "House society is a concept first proposed by anthropologist Claude Lévi-Strauss, referring to societies where a “house” is sustained not merely by blood, marriage and law, but by living together, eating together, dreaming together, sharing property, ancestors, rituals, spaces, memories, ghosts, cats and dogs, madness... How can we dream about more than ourselves? In a way, it is also a question of how to believe in more than ourselves. How do we dream of a tree? A group of animals? A village on an island? The mycelial network of a forest? The ghost of a dry river filled with construction debris? All those unseen presences? How do we believe in all things? How can believing in every thing before our eyes lead us to believe that all things have spirits?",
+  "cover": "assets/article-dream-home.jpg",
+  "pages": [
+    {
+      "image": "assets/article-dream-home.jpg"
+    }
+  ],
+  "category": "world"
+}

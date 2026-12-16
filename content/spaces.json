@@ -1,0 +1,97 @@
+{
+  "spaces": [
+    {
+      "name": "Library Una",
+      "city_zh": "奎松市，菲律宾",
+      "city_en": "Quezon City, Philippines",
+      "lines": [
+        {
+          "zh": "流通方式：陈列供阅读",
+          "en": "Availability: on display for public reading",
+          "shared": "",
+          "url": "",
+          "link_zh": "",
+          "link_en": ""
+        },
+        {
+          "zh": "",
+          "en": "",
+          "shared": "Instagram: @library_una",
+          "url": "https://www.instagram.com/library_una/",
+          "link_zh": "",
+          "link_en": ""
+        },
+        {
+          "zh": "可供阅读：《山寨水会》、《梦》系列、《三十一世纪土人》。",
+          "en": "Available to read: Shanzhai Water Conference, Dream Series, and 31st Century Natives.",
+          "shared": "",
+          "url": "../announcements/index.html#library-una",
+          "link_zh": "相关公告",
+          "link_en": "Related announcement"
+        }
+      ]
+    },
+    {
+      "name": "刺纸",
+      "city_zh": "广州，中国",
+      "city_en": "Guangzhou, China",
+      "lines": [
+        {
+          "zh": "流通方式：陈列供阅读",
+          "en": "Availability: on display for public reading",
+          "shared": "",
+          "url": "",
+          "link_zh": "",
+          "link_en": ""
+        },
+        {
+          "zh": "地址：广州市黄埔区深井村中约下街迥波巷9号",
+          "en": "Address: No. 9, Jiongbo Lane, Zhongyuexia Street, Shenjing Village, Huangpu District, Guangzhou",
+          "shared": "",
+          "url": "",
+          "link_zh": "",
+          "link_en": ""
+        }
+      ]
+    },
+    {
+      "name": "一脊",
+      "city_zh": "武汉，中国",
+      "city_en": "Wuhan, China",
+      "lines": [
+        {
+          "zh": "流通方式：在售（待确认）",
+          "en": "Availability: for sale (to be confirmed)",
+          "shared": "",
+          "url": "",
+          "link_zh": "",
+          "link_en": ""
+        },
+        {
+          "zh": "微信公众号：一脊；小红书：一脊Books",
+          "en": "WeChat official account: 一脊; Xiaohongshu (RED): 一脊Books",
+          "shared": "",
+          "url": "",
+          "link_zh": "",
+          "link_en": ""
+        },
+        {
+          "zh": "一脊BLUe（武昌店）：武汉市武昌区昙华林39号",
+          "en": "一脊BLUe (Wuchang): No. 39, Tanhualin, Wuchang District, Wuhan",
+          "shared": "",
+          "url": "",
+          "link_zh": "",
+          "link_en": ""
+        },
+        {
+          "zh": "一脊GReeN（汉口店）：武汉市万松小区北区50栋1楼",
+          "en": "一脊GReeN (Hankou): 1/F, Building 50, North Section, Wansong Community, Wuhan",
+          "shared": "",
+          "url": "",
+          "link_zh": "",
+          "link_en": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "announcements": [
+    {
+      "id": "library-una",
+      "date": "2026-12-15",
+      "date_label": "2026.12.15",
+      "title_zh": "我们的 zine 入驻了 Library Una！",
+      "title_en": "Our zines are now at Library Una!",
+      "lines": [
+        {
+          "heading": "",
+          "zh": "来自菲律宾的信号：我们的三本小册子《山寨水会》、《梦》系列和《三十一世纪土人》现在可以在菲律宾奎松市的 Library Una 翻阅。",
+          "en": "A signal from the Philippines: three of our publications — Shanzhai Water Conference, the Dream Series, and 31st Century Natives — are now available to read at Library Una in Quezon City, Philippines.",
+          "url": "",
+          "note": false
+        },
+        {
+          "heading": "",
+          "zh": "Library Una 是一个聆听与阅读空间，收藏 zines、小册子等纸质出版物。如果你在附近，欢迎前去翻阅。",
+          "en": "Library Una is a listening and reading space with a collection of zines, pamphlets and other printed publications. If you are nearby, stop by to read them.",
+          "url": "",
+          "note": false
+        },
+        {
+          "heading": "",
+          "zh": "查看实体册子所在空间",
+          "en": "Where to find physical copies",
+          "url": "../contact/index.html#spaces",
+          "note": false
+        }
+      ],
+      "home_zh": "我们的 zine 现在可以在 Library Una 翻阅",
+      "home_en": "Read our zines at Library Una"
+    },
+    {
+      "id": "manila",
+      "date": "2026-12-10",
+      "date_label": "2026.12.10–14",
+      "title_zh": "小 zine の马尼拉随机掉落",
+      "title_en": "Random zine drops in Manila",
+      "lines": [
+        {
+          "heading": "",
+          "zh": "我们的独立小 zine 流动抵达菲律宾，在生态大学亚洲聚会与马尼拉独立出版书展游击出没。我们带着册子在不同的活动、小桌和交流现场与朋友们相遇、交谈和交换。",
+          "en": "Our independent zines travelled to the Philippines and appeared at Ecoversities Asia Gathering and BLTX. We brought booklets into events, temporary tables and encounters to talk and exchange with friends.",
+          "url": "",
+          "note": false
+        },
+        {
+          "heading": "Ecoversities Asia Gathering 2026",
+          "zh": "12 月 10–14 日 · 奎松市，菲律宾",
+          "en": "December 10–14 · Quezon City, Philippines",
+          "url": "",
+          "note": false
+        },
+        {
+          "heading": "BLTXmas Year 17",
+          "zh": "12 月 12 日 · Sikat Studio，奎松市，菲律宾",
+          "en": "December 12 · Sikat Studio, Quezon City, Philippines",
+          "url": "",
+          "note": false
+        },
+        {
+          "heading": "",
+          "zh": "活动已结束。",
+          "en": "Past events.",
+          "url": "",
+          "note": true
+        }
+      ]
+    }
+  ]
+}
