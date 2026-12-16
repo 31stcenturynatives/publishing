@@ -17,7 +17,9 @@ collections:
     format: json
     extension: json
     identifier_field: title_zh
-    slug: 'new-{{uuid}}'
+    slug:
+      template: 'new-{{uuid}}'
+      editable: false
     summary: '{{title_zh}}'
     fields:
       - {label: 中文标题, name: title_zh, widget: string}
