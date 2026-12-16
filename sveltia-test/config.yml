@@ -272,3 +272,39 @@ collections:
                   - {label: English, name: en, widget: text, required: false}
                   - {label: 链接, name: url, widget: string, required: false}
                   - {label: 备注样式, name: note, widget: boolean, default: false, required: false}
+  - name: handbook
+    label: 开放出版手册
+    files:
+      - name: handbook
+        label: 手册正文
+        file: content/handbook.json
+        format: json
+        fields:
+          - {label: 版本, name: version, widget: string}
+          - {label: 简介, name: summary, widget: text}
+          - label: 章节
+            name: chapters
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - {label: 内部编号, name: id, widget: hidden, required: false, default: ''}
+              - {label: 章节标题, name: title, widget: string}
+              - label: 内容
+                name: blocks
+                widget: list
+                fields:
+                  - label: 内容类型
+                    name: type
+                    widget: select
+                    options: [{label: 段落, value: p}, {label: 小标题, value: h3}, {label: 次级标题, value: h4}, {label: 英文副标题, value: subtitle}, {label: 公式, value: formula}, {label: 列表, value: ul}, {label: 表格, value: table}]
+                    default: p
+                  - {label: 正文, name: text, widget: text, required: false}
+                  - {label: 链接, name: url, widget: string, required: false}
+                  - {label: 链接文字, name: link_label, widget: string, required: false}
+                  - {label: 列表条目, name: items, widget: list, required: false, field: {label: 条目, name: item, widget: string}}
+                  - label: 表格行
+                    name: rows
+                    widget: list
+                    required: false
+                    fields:
+                      - {label: 单元格, name: cells, widget: list, field: {label: 内容, name: cell, widget: string}}
