@@ -11,182 +11,36 @@ collections:
   - name: publications
     label: 出版物
     files:
-      - name: water
-        label: 山寨水会
-        file: content/water.json
+      - name: publications
+        label: 全部出版物
+        file: content/publications.json
         format: json
         fields:
-          - {label: 中文标题, name: title_zh, widget: string}
-          - {label: English title, name: title_en, widget: string}
-          - {label: 中文短标题, name: short_zh, widget: string, required: false}
-          - {label: English short title, name: short_en, widget: string, required: false}
-          - {label: 出版时间, name: date, widget: string, required: false}
-          - {label: Emoji, name: emoji, widget: string}
-          - {label: 中文形式, name: format_zh, widget: string}
-          - {label: English format, name: format_en, widget: string}
-          - {label: 中文介绍, name: description_zh, widget: text, required: false}
-          - {label: English description, name: description_en, widget: text, required: false}
-          - {label: 封面, name: cover, widget: image}
-          - label: 内页
-            name: pages
+          - label: 出版物
+            name: publications
             widget: list
-            min: 1
+            required: false
+            summary: '{{fields.title_zh}}'
             fields:
-              - {label: 图片, name: image, widget: image}
-      - name: dream-school
-        label: 梦才是我们的学校
-        file: content/dream-school.json
-        format: json
-        fields:
-          - {label: 中文标题, name: title_zh, widget: string}
-          - {label: English title, name: title_en, widget: string}
-          - {label: 中文短标题, name: short_zh, widget: string, required: false}
-          - {label: English short title, name: short_en, widget: string, required: false}
-          - {label: 出版时间, name: date, widget: string, required: false}
-          - {label: Emoji, name: emoji, widget: string}
-          - {label: 中文形式, name: format_zh, widget: string}
-          - {label: English format, name: format_en, widget: string}
-          - {label: 中文介绍, name: description_zh, widget: text, required: false}
-          - {label: English description, name: description_en, widget: text, required: false}
-          - {label: 封面, name: cover, widget: image}
-          - label: 内页
-            name: pages
-            widget: list
-            min: 1
-            fields:
-              - {label: 图片, name: image, widget: image}
-      - name: dream-hospital
-        label: 梦才是我们的医院
-        file: content/dream-hospital.json
-        format: json
-        fields:
-          - {label: 中文标题, name: title_zh, widget: string}
-          - {label: English title, name: title_en, widget: string}
-          - {label: 中文短标题, name: short_zh, widget: string, required: false}
-          - {label: English short title, name: short_en, widget: string, required: false}
-          - {label: 出版时间, name: date, widget: string, required: false}
-          - {label: Emoji, name: emoji, widget: string}
-          - {label: 中文形式, name: format_zh, widget: string}
-          - {label: English format, name: format_en, widget: string}
-          - {label: 中文介绍, name: description_zh, widget: text, required: false}
-          - {label: English description, name: description_en, widget: text, required: false}
-          - {label: 封面, name: cover, widget: image}
-          - label: 内页
-            name: pages
-            widget: list
-            min: 1
-            fields:
-              - {label: 图片, name: image, widget: image}
-      - name: dream-home
-        label: 梦才是我们的家
-        file: content/dream-home.json
-        format: json
-        fields:
-          - {label: 中文标题, name: title_zh, widget: string}
-          - {label: English title, name: title_en, widget: string}
-          - {label: 中文短标题, name: short_zh, widget: string, required: false}
-          - {label: English short title, name: short_en, widget: string, required: false}
-          - {label: 出版时间, name: date, widget: string, required: false}
-          - {label: Emoji, name: emoji, widget: string}
-          - {label: 中文形式, name: format_zh, widget: string}
-          - {label: English format, name: format_en, widget: string}
-          - {label: 中文介绍, name: description_zh, widget: text, required: false}
-          - {label: English description, name: description_en, widget: text, required: false}
-          - {label: 封面, name: cover, widget: image}
-          - label: 内页
-            name: pages
-            widget: list
-            min: 1
-            fields:
-              - {label: 图片, name: image, widget: image}
-      - name: angel
-        label: 烂天使学院
-        file: content/angel.json
-        format: json
-        fields:
-          - {label: 中文标题, name: title_zh, widget: string}
-          - {label: English title, name: title_en, widget: string}
-          - {label: 中文短标题, name: short_zh, widget: string, required: false}
-          - {label: English short title, name: short_en, widget: string, required: false}
-          - {label: 出版时间, name: date, widget: string, required: false}
-          - {label: Emoji, name: emoji, widget: string}
-          - {label: 中文形式, name: format_zh, widget: string}
-          - {label: English format, name: format_en, widget: string}
-          - {label: 中文介绍, name: description_zh, widget: text, required: false}
-          - {label: English description, name: description_en, widget: text, required: false}
-          - {label: 封面, name: cover, widget: image}
-          - label: 内页
-            name: pages
-            widget: list
-            min: 1
-            fields:
-              - {label: 图片, name: image, widget: image}
-      - name: abolish-numbers
-        label: 废除数字
-        file: content/abolish-numbers.json
-        format: json
-        fields:
-          - {label: 中文标题, name: title_zh, widget: string}
-          - {label: English title, name: title_en, widget: string}
-          - {label: 中文短标题, name: short_zh, widget: string, required: false}
-          - {label: English short title, name: short_en, widget: string, required: false}
-          - {label: 出版时间, name: date, widget: string, required: false}
-          - {label: Emoji, name: emoji, widget: string}
-          - {label: 中文形式, name: format_zh, widget: string}
-          - {label: English format, name: format_en, widget: string}
-          - {label: 中文介绍, name: description_zh, widget: text, required: false}
-          - {label: English description, name: description_en, widget: text, required: false}
-          - {label: 封面, name: cover, widget: image}
-          - label: 内页
-            name: pages
-            widget: list
-            min: 1
-            fields:
-              - {label: 图片, name: image, widget: image}
-      - name: natives
-        label: 三十一世纪土人
-        file: content/natives.json
-        format: json
-        fields:
-          - {label: 中文标题, name: title_zh, widget: string}
-          - {label: English title, name: title_en, widget: string}
-          - {label: 中文短标题, name: short_zh, widget: string, required: false}
-          - {label: English short title, name: short_en, widget: string, required: false}
-          - {label: 出版时间, name: date, widget: string, required: false}
-          - {label: Emoji, name: emoji, widget: string}
-          - {label: 中文形式, name: format_zh, widget: string}
-          - {label: English format, name: format_en, widget: string}
-          - {label: 中文介绍, name: description_zh, widget: text, required: false}
-          - {label: English description, name: description_en, widget: text, required: false}
-          - {label: 封面, name: cover, widget: image}
-          - label: 内页
-            name: pages
-            widget: list
-            min: 1
-            fields:
-              - {label: 图片, name: image, widget: image}
-      - name: elf
-        label: 小妖精技校
-        file: content/elf.json
-        format: json
-        fields:
-          - {label: 中文标题, name: title_zh, widget: string}
-          - {label: English title, name: title_en, widget: string}
-          - {label: 中文短标题, name: short_zh, widget: string, required: false}
-          - {label: English short title, name: short_en, widget: string, required: false}
-          - {label: 出版时间, name: date, widget: string, required: false}
-          - {label: Emoji, name: emoji, widget: string}
-          - {label: 中文形式, name: format_zh, widget: string}
-          - {label: English format, name: format_en, widget: string}
-          - {label: 中文介绍, name: description_zh, widget: text, required: false}
-          - {label: English description, name: description_en, widget: text, required: false}
-          - {label: 封面, name: cover, widget: image}
-          - label: 内页
-            name: pages
-            widget: list
-            min: 1
-            fields:
-              - {label: 图片, name: image, widget: image}
+              - {label: 自动编号, name: id, widget: uuid, prefix: 'new-'}
+              - {label: 中文标题, name: title_zh, widget: string}
+              - {label: English title, name: title_en, widget: string}
+              - {label: 中文短标题, name: short_zh, widget: string, required: false}
+              - {label: English short title, name: short_en, widget: string, required: false}
+              - {label: 出版时间, name: date, widget: string, required: false}
+              - {label: Emoji, name: emoji, widget: string, default: '📚'}
+              - {label: 分类, name: category, widget: select, options: [{label: 集体实践, value: archive}, {label: 世界建构, value: world}], default: world}
+              - {label: 中文形式, name: format_zh, widget: string, default: Zine}
+              - {label: English format, name: format_en, widget: string, default: Zine}
+              - {label: 中文介绍, name: description_zh, widget: text, required: false}
+              - {label: English description, name: description_en, widget: text, required: false}
+              - {label: 封面, name: cover, widget: image}
+              - label: 内页
+                name: pages
+                widget: list
+                required: false
+                fields:
+                  - {label: 图片, name: image, widget: image}
   - name: about
     label: 关于我们
     files:
@@ -244,7 +98,7 @@ collections:
             name: announcements
             widget: list
             fields:
-              - {label: 内部编号, name: id, widget: hidden, required: false, default: ''}
+              - {label: 内部编号, name: id, widget: uuid}
               - {label: 排序日期 YYYY-MM-DD, name: date, widget: string, pattern: ['^\d{4}-\d{2}-\d{2}$', 'YYYY-MM-DD']}
               - {label: 显示日期, name: date_label, widget: string, required: false}
               - {label: 中文标题, name: title_zh, widget: string}
@@ -275,7 +129,7 @@ collections:
             widget: list
             summary: '{{fields.title}}'
             fields:
-              - {label: 内部编号, name: id, widget: hidden, required: false, default: ''}
+              - {label: 内部编号, name: id, widget: uuid}
               - {label: 章节标题, name: title, widget: string}
               - label: 内容
                 name: blocks
@@ -296,35 +150,3 @@ collections:
                     required: false
                     fields:
                       - {label: 单元格, name: cells, widget: list, field: {label: 内容, name: cell, widget: string}}
-  - name: new_publications
-    label: 新增出版物
-    files:
-      - name: new_publications
-        label: 新出版物列表
-        file: content/new-publications.json
-        format: json
-        fields:
-          - label: 出版物
-            name: publications
-            widget: list
-            required: false
-            summary: '{{fields.title_zh}}'
-            fields:
-              - {label: 中文标题, name: title_zh, widget: string}
-              - {label: English title, name: title_en, widget: string}
-              - {label: 中文短标题, name: short_zh, widget: string, required: false}
-              - {label: English short title, name: short_en, widget: string, required: false}
-              - {label: 出版时间, name: date, widget: string, required: false}
-              - {label: Emoji, name: emoji, widget: string, default: '📚'}
-              - {label: 分类, name: category, widget: select, options: [{label: 集体实践, value: archive}, {label: 世界建构, value: world}], default: world}
-              - {label: 中文形式, name: format_zh, widget: string, default: Zine}
-              - {label: English format, name: format_en, widget: string, default: Zine}
-              - {label: 中文介绍, name: description_zh, widget: text, required: false}
-              - {label: English description, name: description_en, widget: text, required: false}
-              - {label: 封面, name: cover, widget: image}
-              - label: 内页
-                name: pages
-                widget: list
-                required: false
-                fields:
-                  - {label: 图片, name: image, widget: image}
