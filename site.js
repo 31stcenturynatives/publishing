@@ -27,7 +27,7 @@
   }
   for(const element of [query,category,onlySaved])if(element)element.addEventListener(element===query?'input':'change',updateFilter);
   const random=document.getElementById('random');
-  if(random)random.addEventListener('click',()=>{const pages=['water','angel','elf','dream','natives'];location.href='./'+pages[Math.floor(Math.random()*pages.length)]+'.html'});
+  if(random)random.addEventListener('click',()=>{const pages=items.map(item=>item.dataset.id);if(pages.length)location.href='./'+pages[Math.floor(Math.random()*pages.length)]+'.html'});
   const reader=document.getElementById('reader'),image=document.getElementById('preview-image');
   if(reader&&image){
     const thumbs=[...reader.querySelectorAll('[data-src]')],prev=document.getElementById('previous'),next=document.getElementById('next'),num=document.getElementById('page-num');let i=0;
