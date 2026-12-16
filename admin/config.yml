@@ -1,0 +1,32 @@
+backend:
+  name: github
+  repo: 31stcenturynatives/publishing
+  branch: cms-test
+local_backend: true
+locale: zh_Hans
+media_folder: assets
+public_folder: assets
+collections:
+  - name: pilot
+    label: 出版物（测试）
+    files:
+      - name: elf
+        label: 小妖精技校
+        file: content/elf.json
+        format: json
+        fields:
+          - {label: 中文标题, name: title_zh, widget: string}
+          - {label: English title, name: title_en, widget: string}
+          - {label: 出版时间, name: date, widget: string}
+          - {label: Emoji, name: emoji, widget: string}
+          - {label: 中文形式, name: format_zh, widget: string}
+          - {label: English format, name: format_en, widget: string}
+          - {label: 中文介绍, name: description_zh, widget: text}
+          - {label: English description, name: description_en, widget: text}
+          - {label: 封面, name: cover, widget: image}
+          - label: 内页
+            name: pages
+            widget: list
+            min: 1
+            fields:
+              - {label: 图片, name: image, widget: image}
