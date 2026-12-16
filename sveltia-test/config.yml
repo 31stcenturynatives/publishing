@@ -244,7 +244,7 @@ collections:
             name: announcements
             widget: list
             fields:
-              - {label: 唯一网址编号（英文小写、数字、连字符）, name: id, widget: string, pattern: ['^[a-z0-9-]+$', 'Use lowercase letters, digits and hyphens']}
+              - {label: 内部编号, name: id, widget: hidden, required: false, default: ''}
               - {label: 排序日期 YYYY-MM-DD, name: date, widget: string, pattern: ['^\d{4}-\d{2}-\d{2}$', 'YYYY-MM-DD']}
               - {label: 显示日期, name: date_label, widget: string, required: false}
               - {label: 中文标题, name: title_zh, widget: string}
