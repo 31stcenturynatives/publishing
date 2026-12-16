@@ -165,6 +165,18 @@ collections:
             min: 1
             fields:
               - {label: 图片, name: image, widget: image}
+          - label: 宣言章节
+            name: manifesto
+            widget: list
+            fields:
+              - {label: 中文章节标题, name: title_zh, widget: string}
+              - {label: English section title, name: title_en, widget: string}
+              - label: 双语宣言条目
+                name: lines
+                widget: list
+                fields:
+                  - {label: English, name: en, widget: string}
+                  - {label: 中文, name: zh, widget: string}
       - name: elf
         label: 小妖精技校
         file: content/elf.json
