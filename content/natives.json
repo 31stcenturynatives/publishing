@@ -7,92 +7,12 @@
   "emoji": "🪨",
   "format_zh": "Zine",
   "format_en": "Zine",
-  "description_zh": "",
-  "description_en": "",
+  "description_zh": "༺ 新千年計劃 ༻\n消滅高雅藝術和高科技\n消滅文字和文明\n千年消滅榮華富貴\n逃離千年\n\n༺ 土未來宣言 ༻\n五年計劃，百年輝煌，千年玩泥巴\n瞎幾把藝術研究\n\n༺ 土大學 ༻\n通識課：不思不死\n反管理學院\n不治藝術學院\n反心理學系 / 光合系\n種際關係系\n堆肥圖書館\n技術有靈神學院\n禪和摩托車維修藝術學院\n學位註銷辦公室",
+  "description_en": "༺ NEW 1000 YEAR PLAN ༻\nAbolish High Art & High Tech\nAbolish Writing & Civilization\nAbolish Wealth & Glory\nBecome Escape Artists\n\n༺ INDIGENOUS FUTURISM MANIFESTO ༻\nFive-Year Plan, Hundred-Year Glory, Thousand Years of Playing in the Dirt\nFake Artistic Research\n\n༺ NATIVE UNIVERSITY ༻\nCommon Core: Critical Unthinking & Unlearning\nAnti-Administration School\nMFA, Zomia The Art of Not-Being-Governed School\nPhotosynthesis Over Psychology Dept.\nInterspecies Relations Institute\nLibrary of Compost\nDivinity School of Techno-Animism\nZen & Motorcycle Maintenance Art School\nOffice of Decertification",
   "cover": "assets/article-natives.jpg",
   "pages": [
     {
       "image": "assets/article-natives.jpg"
-    }
-  ],
-  "manifesto": [
-    {
-      "title_zh": "༺ 新千年計劃 ༻",
-      "title_en": "༺ NEW 1000 YEAR PLAN ༻",
-      "lines": [
-        {
-          "en": "Abolish High Art & High Tech",
-          "zh": "消滅高雅藝術和高科技"
-        },
-        {
-          "en": "Abolish Writing & Civilization",
-          "zh": "消滅文字和文明"
-        },
-        {
-          "en": "Abolish Wealth & Glory",
-          "zh": "千年消滅榮華富貴"
-        },
-        {
-          "en": "Become Escape Artists",
-          "zh": "逃離千年"
-        }
-      ]
-    },
-    {
-      "title_zh": "༺ 土未來宣言 ༻",
-      "title_en": "༺ INDIGENOUS FUTURISM MANIFESTO ༻",
-      "lines": [
-        {
-          "en": "Five-Year Plan, Hundred-Year Glory, Thousand Years of Playing in the Dirt",
-          "zh": "五年計劃，百年輝煌，千年玩泥巴"
-        },
-        {
-          "en": "Fake Artistic Research",
-          "zh": "瞎幾把藝術研究"
-        }
-      ]
-    },
-    {
-      "title_zh": "༺ 土大學 ༻",
-      "title_en": "༺ NATIVE UNIVERSITY ༻",
-      "lines": [
-        {
-          "en": "Common Core: Critical Unthinking & Unlearning",
-          "zh": "通識課：不思不死"
-        },
-        {
-          "en": "Anti-Administration School",
-          "zh": "反管理學院"
-        },
-        {
-          "en": "MFA, Zomia The Art of Not-Being-Governed School",
-          "zh": "不治藝術學院"
-        },
-        {
-          "en": "Photosynthesis Over Psychology Dept.",
-          "zh": "反心理學系 / 光合系"
-        },
-        {
-          "en": "Interspecies Relations Institute",
-          "zh": "種際關係系"
-        },
-        {
-          "en": "Library of Compost",
-          "zh": "堆肥圖書館"
-        },
-        {
-          "en": "Divinity School of Techno-Animism",
-          "zh": "技術有靈神學院"
-        },
-        {
-          "en": "Zen & Motorcycle Maintenance Art School",
-          "zh": "禪和摩托車維修藝術學院"
-        },
-        {
-          "en": "Office of Decertification",
-          "zh": "學位註銷辦公室"
-        }
-      ]
     }
   ]
 }
