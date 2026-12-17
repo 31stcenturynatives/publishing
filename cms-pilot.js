@@ -7,7 +7,10 @@ const defaultThemes=[{zh:'活动档案',en:'Event archives'},{zh:'原住民',en:
 const themeKey=t=>String(t.zh||t.en||'').trim().normalize('NFKC').toLowerCase();
 const getThemes=d=>{const list=Array.isArray(d.themes)?d.themes:[];const seen=new Set();return list.filter(t=>t&&typeof t==='object'&&themeKey(t)).map(t=>{const zh=String(t.zh||t.en).trim(),en=String(t.en||t.zh).trim();return {zh,en}}).filter(t=>{const k=themeKey(t);if(seen.has(k))return false;seen.add(k);return true})};
 const themeUrl=t=>{const u=new URL('zine/index.html',base);u.searchParams.set('theme',themeKey(t));return u.href};
-const themeTags=(parent,d)=>{const list=getThemes(d);for(const t of list){const a=document.createElement('a');a.className='theme-tag';a.href=themeUrl(t);for(const lang of ['zh','en']){const s=document.createElement('span');s.className=lang;s.textContent=t[lang];a.append(s)}parent.append(a)}return list};
+const themeColors=new Map([['活动档案','#d13743'],['原住民','#087a4b'],['梦','#7940c8'],['万物有灵','#007f96'],['东南亚','#c45412']]);
+const extraColors=['#b52a83','#245ac3','#a16a00','#087a4b','#7940c8','#007f96','#c45412','#d13743'];
+const themeColor=t=>{const key=themeKey(t);if(themeColors.has(key))return themeColors.get(key);let h=0;for(const ch of key)h=(Math.imul(h,31)+ch.codePointAt(0))>>>0;return extraColors[h%extraColors.length]};
+const themeTags=(parent,d)=>{const list=getThemes(d);for(const t of list){const a=document.createElement('a');a.className='theme-tag';a.style.setProperty('--theme-color',themeColor(t));a.href=themeUrl(t);for(const lang of ['zh','en']){const s=document.createElement('span');s.className=lang;s.textContent=t[lang];a.append(s)}parent.append(a)}return list};
 const extraRecords=new Map();
 const ids=["water","dream-school","dream-hospital","dream-home","angel","abolish-numbers","natives","elf"];
 const get=async id=>{if(extraRecords.has(id))return extraRecords.get(id);const r=await fetch(new URL('content/zines/'+id+'.json',base),{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()};
