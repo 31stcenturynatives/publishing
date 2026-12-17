@@ -30,5 +30,6 @@
       "image": "assets/elf-7.jpg"
     }
   ],
-  "category": "world"
+  "category": "world",
+  "themes": []
 }
