@@ -50,10 +50,16 @@ collections:
       - {label: '流通记录（中文）', name: circulation_zh, widget: text, required: false}
       - {label: 'Circulation history (English)', name: circulation_en, widget: text, required: false}
       - {label: 开放授权协议链接, name: license_url, widget: string, required: false}
-      - {label: '阅读文件（上传已获公开授权的文件）', name: reading_file, widget: file, required: false}
-      - {label: '阅读文件外部链接（选填）', name: reading_url, widget: string, required: false}
-      - {label: '印刷文件（上传已获公开授权的文件）', name: print_file, widget: file, required: false}
-      - {label: '印刷文件外部链接（选填）', name: print_url, widget: string, required: false}
+      - label: 下载文件
+        name: downloads
+        widget: list
+        required: false
+        summary: '{{fields.label_zh}}'
+        fields:
+          - {label: 中文文件名称, name: label_zh, widget: string, required: false}
+          - {label: English file name, name: label_en, widget: string, required: false}
+          - {label: 上传文件（仅限已获公开授权）, name: file, widget: file, required: false}
+          - {label: 或填写外部下载链接, name: url, widget: string, required: false}
       - {label: 封面, name: cover, widget: image}
       - label: 内页
         name: pages
