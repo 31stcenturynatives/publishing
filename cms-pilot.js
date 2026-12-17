@@ -24,8 +24,36 @@ for(const lang of ['zh','en']){set(document.querySelector('.breadcrumb'),':scope
 set(detail,'.zh.alt-title',d.title_en);set(detail,'.en.alt-title',d.title_zh);
 detail.querySelector('.manifesto')?.remove();
 const old=[...detail.querySelectorAll(':scope > p.desc')].filter(p=>!p.querySelector('a'));const zh=(d.description_zh||'').split(/\n\n/),en=(d.description_en||'').split(/\n\n/);if(old.length||d.description_zh||d.description_en){const marker=old[0]||detail.querySelector('dl');for(let i=0;i<Math.max(zh.length,en.length);i++){if(!zh[i]&&!en[i])continue;const p=document.createElement('p');p.className='desc';for(const [lang,value] of [['zh',zh[i]],['en',en[i]]]){const s=document.createElement('span');s.className=lang;s.style.whiteSpace='pre-line';s.textContent=value||'';p.append(s)}marker.before(p)}old.forEach(p=>p.remove())}
-for(const row of detail.querySelectorAll('dl > div')){const label=row.querySelector('dt .en')?.textContent;if(label==='Date'){if(d.date)set(row,'dd',d.date);else row.remove();}if(label==='Format')for(const lang of ['zh','en'])set(row,'dd .'+lang,d['format_'+lang])}
-if(d.date&&!Array.from(detail.querySelectorAll('dt .en')).some(e=>e.textContent==='Date')){const row=document.createElement('div');row.innerHTML='<dt><span class="zh">时间</span><span class="en">Date</span></dt><dd></dd>';set(row,'dd',d.date);detail.querySelector('dl').prepend(row)}
+const dl=detail.querySelector('dl');
+const existingRows=[...dl.querySelectorAll(':scope > div')];
+const place=existingRows.find(row=>row.querySelector('dt .en')?.textContent==='Place');
+const node=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
+const bilingual=(el,zh,en)=>{for(const [lang,value] of [['zh',zh],['en',en]]){const s=node('span',value);s.className=lang;el.append(s)}return el};
+const row=(zh,en)=>{const r=node('div'),dt=bilingual(node('dt'),zh,en),dd=node('dd');r.append(dt,dd);dl.append(r);return dd};
+const clean=v=>typeof v==='string'?v.trim():'';
+const missing=(dd)=>{dd.classList.add('metadata-pending');bilingual(dd,'待补充','To be added')};
+const value=(dd,zh,en)=>{zh=clean(zh);en=clean(en);if(!zh&&!en)missing(dd);else bilingual(dd,zh||en,en||zh)};
+const safeUrl=(raw,localFile=false)=>{const v=clean(raw);if(!v)return null;try{if(/^\/?assets\//.test(v))return asset(v);if(localFile)return null;const u=new URL(v,base);if(!/^https?:$/.test(u.protocol))return null;return u.href}catch{return null}};
+const addLink=(dd,url,zh,en,download=false)=>{const a=node('a');a.href=url;bilingual(a,zh,en);if(download&&new URL(url).origin===location.origin)a.download='';else{a.target='_blank';a.rel='noopener noreferrer'}dd.append(a);return a};
+dl.replaceChildren();dl.classList.add('publication-information');
+value(row('制作人员','Contributors'),d.credits_zh,d.credits_en);
+value(row('出版日期','Publication date'),d.date,d.date);
+if(place)dl.append(place);
+value(row('出版形式','Format'),d.format_zh,d.format_en);
+value(row('语言','Language'),d.language_zh,d.language_en);
+value(row('版本','Edition'),d.edition_zh,d.edition_en);
+value(row('印刷规格','Print specifications'),d.print_specs_zh,d.print_specs_en);
+const downloads=row('下载文件','Downloads');const files=Array.isArray(d.downloads)?d.downloads.slice():[];
+if(d.reading_file||d.reading_url)files.push({label_zh:'阅读版',label_en:'Reading version',file:d.reading_file,url:d.reading_url});
+if(d.print_file||d.print_url)files.push({label_zh:'印刷版',label_en:'Print version',file:d.print_file,url:d.print_url});
+let fileCount=0;const seenFiles=new Set();for(const file of files){if(!file||typeof file!=='object')continue;const url=safeUrl(file.url)||safeUrl(file.file,true)||safeUrl(file.file);if(!url||seenFiles.has(url))continue;seenFiles.add(url);fileCount++;const item=node('div');item.className='publication-download';addLink(item,url,clean(file.label_zh)||clean(file.label_en)||'下载文件 '+fileCount,clean(file.label_en)||clean(file.label_zh)||'Download '+fileCount,true);downloads.append(item)}if(!fileCount){downloads.classList.add('metadata-pending');bilingual(downloads,'暂未提供','Not yet available')}
+value(row('制作说明','Production notes'),d.production_notes_zh,d.production_notes_en);
+const license=row('开放授权','Open license');const licenseUrl=safeUrl(d.license_url);const licenseZh=clean(d.license_zh),licenseEn=clean(d.license_en);
+if(licenseUrl)addLink(license,licenseUrl,licenseZh||licenseEn||'查看授权协议',licenseEn||licenseZh||'View license');else bilingual(license,licenseZh||licenseEn||'待各册确认',licenseEn||licenseZh||'To be confirmed per title');
+const availability=row('实体获取方式','Physical availability');
+if(clean(d.availability_zh)||clean(d.availability_en))value(availability,d.availability_zh,d.availability_en);
+else{const note=[...detail.querySelectorAll(':scope > p.desc')].find(p=>p.querySelector('a[href*="#spaces"]'));if(note){availability.append(...Array.from(note.childNodes).map(x=>x.cloneNode(true)));note.remove()}else{missing(availability);availability.append(node('br'));addLink(availability,new URL('contact/index.html#spaces',base).href,'查看流通空间','Where to find copies')}}
+value(row('流通记录','Circulation history'),d.circulation_zh,d.circulation_en);
 const reader=document.querySelector('.reader');if(reader){const img=reader.querySelector('.reader-image img');img.src=pages[0]||cover;img.alt=d.title_zh;
 let thumbs=reader.querySelector('.thumbs');if(!thumbs&&pages.length>1){reader.id='reader';img.id='preview-image';const n=document.createElement('div');n.className='reader-nav';n.innerHTML='<button id="previous" disabled><span class="zh">上一页</span><span class="en">Previous</span></button><span id="page-num"></span><button id="next"><span class="zh">下一页</span><span class="en">Next</span></button>';reader.querySelector('.reader-image').after(n);thumbs=document.createElement('div');thumbs.className='thumbs';n.after(thumbs)}
 if(thumbs){thumbs.replaceChildren();pages.forEach((src,i)=>{const b=document.createElement('button');b.dataset.src=src;b.dataset.alt=d.title_zh+' — '+(i+1);b.setAttribute('aria-label','Page '+(i+1));b.setAttribute('aria-pressed',String(i===0));const im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';b.append(im);thumbs.append(b)})}
