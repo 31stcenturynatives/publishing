@@ -3,10 +3,15 @@ const base=new URL('.',document.currentScript.src);
 const start=()=>{const s=document.createElement('script');s.src=new URL('site.js',base);document.body.append(s)};
 const set=(r,q,v)=>{const e=r?.querySelector(q);if(e)e.textContent=v};
 const asset=p=>{if(typeof p!=='string'||!/^\/?assets\//.test(p)||p.includes('..')||/[?#\\]/.test(p))throw Error('Invalid asset');return new URL(p.replace(/^\//,''),base).href};
+const defaultThemes=[{zh:'活动档案',en:'Event archives'},{zh:'原住民',en:'Indigenous peoples'},{zh:'梦',en:'Dreams'},{zh:'万物有灵',en:'Animism'},{zh:'东南亚',en:'Southeast Asia'}];
+const themeKey=t=>String(t.zh||t.en||'').trim().normalize('NFKC').toLowerCase();
+const getThemes=d=>{const list=Array.isArray(d.themes)?d.themes:[];const seen=new Set();return list.filter(t=>t&&typeof t==='object'&&themeKey(t)).map(t=>{const zh=String(t.zh||t.en).trim(),en=String(t.en||t.zh).trim();return {zh,en}}).filter(t=>{const k=themeKey(t);if(seen.has(k))return false;seen.add(k);return true})};
+const themeUrl=t=>{const u=new URL('zine/index.html',base);u.searchParams.set('theme',themeKey(t));return u.href};
+const themeTags=(parent,d)=>{const list=getThemes(d);for(const t of list){const a=document.createElement('a');a.className='theme-tag';a.href=themeUrl(t);for(const lang of ['zh','en']){const s=document.createElement('span');s.className=lang;s.textContent=t[lang];a.append(s)}parent.append(a)}return list};
 const extraRecords=new Map();
 const ids=["water","dream-school","dream-hospital","dream-home","angel","abolish-numbers","natives","elf"];
 const get=async id=>{if(extraRecords.has(id))return extraRecords.get(id);const r=await fetch(new URL('content/'+id+'.json',base),{cache:'no-cache'});if(!r.ok)throw Error(r.status);return r.json()};
-const card=(c,d)=>{const cover=asset(d.cover);const img=c.querySelector('img');img.src=cover;img.alt=d.title_zh+' / '+d.title_en;c.querySelector('.cover-link').setAttribute('aria-label',d.title_zh);set(c,'h3 .zh',d.short_zh||d.title_zh);set(c,'h3 .en',d.short_en||d.title_en);set(c,'.book-emoji',d.emoji);set(c,'.zh.alt-title',d.short_en||d.title_en);set(c,'.en.alt-title',d.short_zh||d.title_zh);const m=c.querySelector('.metadata');m.replaceChildren(document.createTextNode(d.date?d.date+' · ':''));for(const lang of ['zh','en']){const s=document.createElement('span');s.className=lang;s.textContent=d['format_'+lang];m.append(s)}if(c.dataset.search)c.dataset.search=[d.title_zh,d.title_en,d.date,d.format_zh,d.format_en,d.description_zh,d.description_en].join(' ')};
+const card=(c,d)=>{const cover=asset(d.cover);const img=c.querySelector('img');img.src=cover;img.alt=d.title_zh+' / '+d.title_en;c.querySelector('.cover-link').setAttribute('aria-label',d.title_zh);set(c,'h3 .zh',d.short_zh||d.title_zh);set(c,'h3 .en',d.short_en||d.title_en);set(c,'.book-emoji',d.emoji);set(c,'.zh.alt-title',d.short_en||d.title_en);set(c,'.en.alt-title',d.short_zh||d.title_zh);const m=c.querySelector('.metadata');m.replaceChildren();if(d.date){const date=document.createElement('span');date.className='publication-date';date.textContent=d.date;m.append(date)}const tags=document.createElement('span');tags.className='theme-tags';const themes=themeTags(tags,d);if(themes.length)m.append(tags);c.dataset.themes=JSON.stringify(themes.map(themeKey));if(c.dataset.search)c.dataset.search=[d.title_zh,d.title_en,d.date,d.description_zh,d.description_en,...themes.flatMap(t=>[t.zh,t.en])].join(' ')};
 try{
 const gallery=document.querySelector('main .gallery'),catalog=!!document.getElementById('search'),home=!!document.querySelector('.index-heading'),generic=document.body.dataset.newPublication==='true';
 let unified=false;
@@ -17,6 +22,7 @@ if(template&&(catalog||home))for(const [id,d] of extraRecords){if(gallery.queryS
 if(!generic&&unified){const existing=document.querySelector('.detail-copy [data-save]')?.dataset.save;if(existing&&!extraRecords.has(existing)){const main=document.querySelector('main');main.textContent='此出版物已移除 / Publication removed';}}
 if(generic){const id=new URLSearchParams(location.search).get('id');if(!extraRecords.has(id)){const main=document.querySelector('main');main.hidden=false;main.replaceChildren();const p=document.createElement('p');p.textContent='未找到出版物 / Publication not found';main.append(p);const a=document.createElement('a');a.href='index.html';a.textContent='返回目录 / Back to catalog';main.append(a)}else{document.querySelector('.detail-copy [data-save]').dataset.save=id;document.querySelector('main').hidden=false;}}
 const cards=[...document.querySelectorAll('article[data-theme]')].filter(c=>ids.includes(c.dataset.theme));await Promise.all(cards.map(async c=>{try{card(c,await get(c.dataset.theme))}catch(e){console.warn(e)}}));
+const themeFilter=document.getElementById('category');if(themeFilter){const all=new Map(defaultThemes.map(t=>[themeKey(t),t]));for(const d of extraRecords.values())for(const t of getThemes(d))if(!all.has(themeKey(t)))all.set(themeKey(t),t);themeFilter.replaceChildren();const addOption=(key,zh,en)=>{const opt=document.createElement('option');opt.value=key;opt.dataset.zh=zh;opt.dataset.en=en;opt.textContent=document.documentElement.classList.contains('lang-en')?en:zh;themeFilter.append(opt)};addOption('all','全部主题','All themes');for(const [key,t] of all)addOption(key,t.zh,t.en);const chosen=new URLSearchParams(location.search).get('theme');if(chosen&&all.has(chosen))themeFilter.value=chosen;}
 const detail=document.querySelector('.detail-copy'),id=detail?.querySelector('[data-save]')?.dataset.save;
 if(detail&&ids.includes(id)){const d=await get(id),cover=asset(d.cover),pages=(d.pages||[]).filter(x=>x?.image).map(x=>asset(x.image));if(!pages.length)pages.push(cover);
 document.title=d.title_zh+' / '+d.title_en+' | 三十一世纪原住民 31st Century Natives';
@@ -25,8 +31,6 @@ set(detail,'.zh.alt-title',d.title_en);set(detail,'.en.alt-title',d.title_zh);
 detail.querySelector('.manifesto')?.remove();
 const old=[...detail.querySelectorAll(':scope > p.desc')].filter(p=>!p.querySelector('a'));const zh=(d.description_zh||'').split(/\n\n/),en=(d.description_en||'').split(/\n\n/);if(old.length||d.description_zh||d.description_en){const marker=old[0]||detail.querySelector('dl');for(let i=0;i<Math.max(zh.length,en.length);i++){if(!zh[i]&&!en[i])continue;const p=document.createElement('p');p.className='desc';for(const [lang,value] of [['zh',zh[i]],['en',en[i]]]){const s=document.createElement('span');s.className=lang;s.style.whiteSpace='pre-line';s.textContent=value||'';p.append(s)}marker.before(p)}old.forEach(p=>p.remove())}
 const dl=detail.querySelector('dl');
-const existingRows=[...dl.querySelectorAll(':scope > div')];
-const place=existingRows.find(row=>row.querySelector('dt .en')?.textContent==='Place');
 const node=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
 const bilingual=(el,zh,en)=>{for(const [lang,value] of [['zh',zh],['en',en]]){const s=node('span',value);s.className=lang;el.append(s)}return el};
 const row=(zh,en)=>{const r=node('div'),dt=bilingual(node('dt'),zh,en),dd=node('dd');r.append(dt,dd);dl.append(r);return dd};
@@ -38,8 +42,7 @@ const addLink=(dd,url,zh,en,download=false)=>{const a=node('a');a.href=url;bilin
 dl.replaceChildren();dl.classList.add('publication-information');
 value(row('制作人员','Contributors'),d.credits_zh,d.credits_en);
 value(row('出版日期','Publication date'),d.date,d.date);
-if(place)dl.append(place);
-value(row('出版形式','Format'),d.format_zh,d.format_en);
+const themeRow=row('相关主题','Related themes');themeRow.classList.add('theme-tags');if(!themeTags(themeRow,d).length)missing(themeRow);
 value(row('语言','Language'),d.language_zh,d.language_en);
 value(row('版本','Edition'),d.edition_zh,d.edition_en);
 value(row('印刷规格','Print specifications'),d.print_specs_zh,d.print_specs_en);
@@ -47,7 +50,6 @@ const downloads=row('下载文件','Downloads');const files=Array.isArray(d.down
 if(d.reading_file||d.reading_url)files.push({label_zh:'阅读版',label_en:'Reading version',file:d.reading_file,url:d.reading_url});
 if(d.print_file||d.print_url)files.push({label_zh:'印刷版',label_en:'Print version',file:d.print_file,url:d.print_url});
 let fileCount=0;const seenFiles=new Set();for(const file of files){if(!file||typeof file!=='object')continue;const url=safeUrl(file.url)||safeUrl(file.file,true)||safeUrl(file.file);if(!url||seenFiles.has(url))continue;seenFiles.add(url);fileCount++;const item=node('div');item.className='publication-download';addLink(item,url,clean(file.label_zh)||clean(file.label_en)||'下载文件 '+fileCount,clean(file.label_en)||clean(file.label_zh)||'Download '+fileCount,true);downloads.append(item)}if(!fileCount){downloads.classList.add('metadata-pending');bilingual(downloads,'暂未提供','Not yet available')}
-value(row('制作说明','Production notes'),d.production_notes_zh,d.production_notes_en);
 const license=row('开放授权','Open license');const licenseUrl=safeUrl(d.license_url);const licenseZh=clean(d.license_zh),licenseEn=clean(d.license_en);
 if(licenseUrl)addLink(license,licenseUrl,licenseZh||licenseEn||'查看授权协议',licenseEn||licenseZh||'View license');else bilingual(license,licenseZh||licenseEn||'待各册确认',licenseEn||licenseZh||'To be confirmed per title');
 const availability=row('实体获取方式','Physical availability');
