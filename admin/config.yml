@@ -145,7 +145,7 @@ collections:
                   - {label: 链接, name: url, widget: string, required: false}
                   - {label: 备注样式, name: note, widget: boolean, default: false, required: false}
   - name: handbook
-    label: 如何组织
+    label: 如何出版
     files:
       - name: handbook
         label: 组织方式与财务
