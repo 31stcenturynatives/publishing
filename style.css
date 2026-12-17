@@ -424,6 +424,6 @@ footer{border-top:2px solid #211d36;color:#302b47;padding-top:14px}
 /* Publication themes */
 .theme-tags{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
 .publication .metadata .publication-date{display:block;margin-bottom:4px}
-.theme-tag,.theme-tag:visited{display:inline-block;border:1px solid var(--rule);border-radius:100px;padding:2px 9px;background:var(--soft);color:var(--link);font-size:13px;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
-.theme-tag:hover{text-decoration:underline;background:#e6ddff}
+.theme-tag,.theme-tag:visited{display:inline-block;border:0;border-radius:5px;padding:3px 9px;background:#fff;color:var(--theme-color,var(--link));font-size:13px;font-weight:600;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
+.theme-tag:hover,.theme-tag:focus-visible{color:var(--theme-color,var(--link));text-decoration:underline;background:#fff}.theme-tag:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .detail-copy dl dd.theme-tags{align-content:start;align-items:center}
