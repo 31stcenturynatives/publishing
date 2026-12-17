@@ -26,13 +26,34 @@ collections:
       - {label: English title, name: title_en, widget: string}
       - {label: 中文短标题, name: short_zh, widget: string, required: false}
       - {label: English short title, name: short_en, widget: string, required: false}
-      - {label: 出版时间, name: date, widget: string, required: false}
+      - {label: 出版日期（YYYY / YYYY.MM / YYYY.MM.DD）, name: date, widget: string, required: false}
       - {label: Emoji, name: emoji, widget: string, default: '📚'}
       - {label: 分类, name: category, widget: select, options: [{label: 集体实践, value: archive}, {label: 世界建构, value: world}], default: world}
       - {label: 中文形式, name: format_zh, widget: string, default: Zine}
       - {label: English format, name: format_en, widget: string, default: Zine}
       - {label: 中文介绍, name: description_zh, widget: text, required: false}
       - {label: English description, name: description_en, widget: text, required: false}
+      - {label: '制作人员（中文）', name: credits_zh, widget: text, required: false}
+      - {label: 'Contributors (English)', name: credits_en, widget: text, required: false}
+      - {label: '语言（中文）', name: language_zh, widget: text, required: false}
+      - {label: 'Language (English)', name: language_en, widget: text, required: false}
+      - {label: '版本（中文）', name: edition_zh, widget: text, required: false}
+      - {label: 'Edition (English)', name: edition_en, widget: text, required: false}
+      - {label: '印刷规格（中文）', name: print_specs_zh, widget: text, required: false}
+      - {label: 'Print specifications (English)', name: print_specs_en, widget: text, required: false}
+      - {label: '制作说明（中文）', name: production_notes_zh, widget: text, required: false}
+      - {label: 'Production notes (English)', name: production_notes_en, widget: text, required: false}
+      - {label: '开放授权（中文）', name: license_zh, widget: text, required: false}
+      - {label: 'Open license (English)', name: license_en, widget: text, required: false}
+      - {label: '实体获取方式（中文）', name: availability_zh, widget: text, required: false}
+      - {label: 'Physical availability (English)', name: availability_en, widget: text, required: false}
+      - {label: '流通记录（中文）', name: circulation_zh, widget: text, required: false}
+      - {label: 'Circulation history (English)', name: circulation_en, widget: text, required: false}
+      - {label: 开放授权协议链接, name: license_url, widget: string, required: false}
+      - {label: '阅读文件（上传已获公开授权的文件）', name: reading_file, widget: file, required: false}
+      - {label: '阅读文件外部链接（选填）', name: reading_url, widget: string, required: false}
+      - {label: '印刷文件（上传已获公开授权的文件）', name: print_file, widget: file, required: false}
+      - {label: '印刷文件外部链接（选填）', name: print_url, widget: string, required: false}
       - {label: 封面, name: cover, widget: image}
       - label: 内页
         name: pages
