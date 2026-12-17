@@ -5,10 +5,30 @@
   "short_en": "Little Goblin Technical School",
   "date": "2026",
   "emoji": "🍄",
-  "format_zh": "Zine · 彩色",
-  "format_en": "Zine · Color",
+  "themes": [
+    {
+      "zh": "万物有灵",
+      "en": "Animalism"
+    }
+  ],
   "description_zh": "从小妖精们的学校出发，探索另类的学习、感知及未知的知识体系。",
   "description_en": "Starting from the little elves’ school, this publication explores alternative ways of learning and sensing, and unfamiliar forms of knowledge.",
+  "credits_zh": "",
+  "credits_en": "",
+  "language_zh": "",
+  "language_en": "",
+  "edition_zh": "",
+  "edition_en": "",
+  "print_specs_zh": "",
+  "print_specs_en": "",
+  "license_zh": "",
+  "license_en": "",
+  "availability_zh": "",
+  "availability_en": "",
+  "circulation_zh": "",
+  "circulation_en": "",
+  "license_url": "",
+  "downloads": [],
   "cover": "assets/elf-1.jpg",
   "pages": [
     {
@@ -31,5 +51,6 @@
     }
   ],
   "category": "world",
-  "themes": []
+  "format_en": "Zine · Color",
+  "format_zh": "Zine · 彩色"
 }
