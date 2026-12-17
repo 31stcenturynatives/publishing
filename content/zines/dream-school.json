@@ -15,5 +15,15 @@
       "image": "assets/article-dream-school.jpg"
     }
   ],
-  "category": "world"
+  "category": "world",
+  "themes": [
+    {
+      "zh": "梦",
+      "en": "Dreams"
+    },
+    {
+      "zh": "万物有灵",
+      "en": "Animism"
+    }
+  ]
 }
