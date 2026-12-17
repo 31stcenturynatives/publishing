@@ -7,6 +7,7 @@
     try{localStorage.setItem('natives-language',lang)}catch{}
     if(langButton)langButton.textContent=lang==='en'?'中文 / EN':'EN / 中';
     for(const el of document.querySelectorAll('[data-zh-placeholder]'))el.placeholder=lang==='en'?el.dataset.enPlaceholder:el.dataset.zhPlaceholder;
+    for(const opt of document.querySelectorAll('#category option[data-zh]'))opt.textContent=lang==='en'?opt.dataset.en:opt.dataset.zh;
     updateSave();
     if(typeof updateFilter==='function')updateFilter();
   }
@@ -21,7 +22,7 @@
   const query=document.getElementById('search'),category=document.getElementById('category'),onlySaved=document.getElementById('only-saved'),items=[...document.querySelectorAll('.catalog-entry')],count=document.getElementById('catalog-count'),empty=document.getElementById('empty');
   function updateFilter(){
     if(!query)return;const q=query.value.trim().toLowerCase();let total=0;
-    for(const item of items){const visible=(!q||item.dataset.search.toLowerCase().includes(q))&&(!category||category.value==='all'||item.dataset.category===category.value)&&(!onlySaved?.checked||saved.includes(item.dataset.id));item.hidden=!visible;if(visible)total++}
+    for(const item of items){const visible=(!q||item.dataset.search.toLowerCase().includes(q))&&(!category||category.value==='all'||(JSON.parse(item.dataset.themes||'[]').includes(category.value)))&&(!onlySaved?.checked||saved.includes(item.dataset.id));item.hidden=!visible;if(visible)total++}
     if(count)count.textContent=getLang()==='en'?total+' publication'+(total===1?'':'s'):total+' 项出版记录';
     if(empty)empty.hidden=total>0;
   }
