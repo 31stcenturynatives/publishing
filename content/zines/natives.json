@@ -15,5 +15,15 @@
       "image": "assets/article-natives.jpg"
     }
   ],
-  "category": "world"
+  "category": "world",
+  "themes": [
+    {
+      "zh": "原住民",
+      "en": "Indigenous peoples"
+    },
+    {
+      "zh": "万物有灵",
+      "en": "Animism"
+    }
+  ]
 }
