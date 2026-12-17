@@ -15,5 +15,11 @@
       "image": "assets/article-abolish-numbers.jpg"
     }
   ],
-  "category": "world"
+  "category": "world",
+  "themes": [
+    {
+      "zh": "原住民",
+      "en": "Indigenous peoples"
+    }
+  ]
 }
