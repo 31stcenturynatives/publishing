@@ -28,9 +28,15 @@ collections:
       - {label: English short title, name: short_en, widget: string, required: false}
       - {label: 出版日期（YYYY / YYYY.MM / YYYY.MM.DD）, name: date, widget: string, required: false}
       - {label: Emoji, name: emoji, widget: string, default: '📚'}
-      - {label: 分类, name: category, widget: select, options: [{label: 集体实践, value: archive}, {label: 世界建构, value: world}], default: world}
-      - {label: 中文形式, name: format_zh, widget: string, default: Zine}
-      - {label: English format, name: format_en, widget: string, default: Zine}
+      - label: 相关主题
+        name: themes
+        widget: list
+        required: false
+        summary: '{{fields.zh}}'
+        hint: 可添加多个主题。现有主题：活动档案 / 原住民 / 梦 / 万物有灵 / 东南亚。新增主题请填写中英文名称。
+        fields:
+          - {label: 中文主题, name: zh, widget: string}
+          - {label: English theme, name: en, widget: string}
       - {label: 中文介绍, name: description_zh, widget: text, required: false}
       - {label: English description, name: description_en, widget: text, required: false}
       - {label: '制作人员（中文）', name: credits_zh, widget: text, required: false}
@@ -41,8 +47,6 @@ collections:
       - {label: 'Edition (English)', name: edition_en, widget: text, required: false}
       - {label: '印刷规格（中文）', name: print_specs_zh, widget: text, required: false}
       - {label: 'Print specifications (English)', name: print_specs_en, widget: text, required: false}
-      - {label: '制作说明（中文）', name: production_notes_zh, widget: text, required: false}
-      - {label: 'Production notes (English)', name: production_notes_en, widget: text, required: false}
       - {label: '开放授权（中文）', name: license_zh, widget: text, required: false}
       - {label: 'Open license (English)', name: license_en, widget: text, required: false}
       - {label: '实体获取方式（中文）', name: availability_zh, widget: text, required: false}
