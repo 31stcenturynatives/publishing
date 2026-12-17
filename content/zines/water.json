@@ -30,5 +30,15 @@
       "image": "assets/water-8.jpg"
     }
   ],
-  "category": "archive"
+  "category": "archive",
+  "themes": [
+    {
+      "zh": "活动档案",
+      "en": "Event archives"
+    },
+    {
+      "zh": "万物有灵",
+      "en": "Animism"
+    }
+  ]
 }
